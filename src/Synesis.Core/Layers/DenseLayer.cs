@@ -4,6 +4,15 @@ using Synesis.Core.Optimizers;
 
 namespace Synesis.Core.Layers;
 
+/// <summary>
+/// Fully connected layer computing <c>y = x · Wᵀ + b</c> for a batch of shape <c>[batch, inputSize]</c>,
+/// producing <c>[batch, outputSize]</c>.
+/// </summary>
+/// <remarks>
+/// Weights are stored row-major as <c>[outputSize, inputSize]</c>, so row <c>o</c> holds the
+/// incoming weights of output neuron <c>o</c>. Parameters are exposed for serialization under the
+/// names <c>"weights"</c> and <c>"bias"</c>.
+/// </remarks>
 public sealed class DenseLayer : ILayer, IParameterizedLayer
 {
     private readonly int _inputSize;
@@ -18,6 +27,10 @@ public sealed class DenseLayer : ILayer, IParameterizedLayer
     private readonly float[] _weightGradients;
     private readonly float[] _biasGradients;
 
+    /// <param name="inputSize">Number of input features.</param>
+    /// <param name="outputSize">Number of output neurons.</param>
+    /// <param name="initializer">Strategy used to initialize the weights. Biases start at zero.</param>
+    /// <param name="random">Random source for initialization; defaults to <see cref="Random.Shared"/>.</param>
     public DenseLayer(int inputSize, int outputSize, IWeightInitializer initializer, Random? random = null)
     {
         _inputSize = inputSize;

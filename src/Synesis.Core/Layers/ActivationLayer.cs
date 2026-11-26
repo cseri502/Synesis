@@ -4,6 +4,13 @@ using Synesis.Core.Optimizers;
 
 namespace Synesis.Core.Layers;
 
+/// <summary>
+/// Applies an <see cref="IActivationFunction"/> element-wise. Has no trainable parameters.
+/// </summary>
+/// <remarks>
+/// The backward pass multiplies the incoming gradient by <c>f'(input)</c>, so the activation must
+/// be element-wise (e.g. not <see cref="Softmax"/>).
+/// </remarks>
 public sealed class ActivationLayer : ILayer
 {
     private readonly IActivationFunction _activation;

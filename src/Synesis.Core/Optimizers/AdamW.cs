@@ -2,6 +2,13 @@ using System.Runtime.CompilerServices;
 
 namespace Synesis.Core.Optimizers;
 
+/// <summary>
+/// AdamW optimizer (Loshchilov &amp; Hutter, 2017): <see cref="Adam"/> with decoupled weight decay.
+/// </summary>
+/// <remarks>
+/// Each step first shrinks parameters by <c>θ -= lr · weightDecay · θ</c> and then applies the
+/// standard Adam update. Note that decay is applied to every parameter array passed in, including biases.
+/// </remarks>
 public sealed class AdamW : IOptimizer
 {
     private readonly float _learningRate;
@@ -19,6 +26,11 @@ public sealed class AdamW : IOptimizer
 
     private readonly ConditionalWeakTable<float[], State> _states = new();
     
+    /// <param name="learningRate">Step size (α).</param>
+    /// <param name="beta1">Exponential decay rate for the first-moment (mean) estimate.</param>
+    /// <param name="beta2">Exponential decay rate for the second-moment (uncentered variance) estimate.</param>
+    /// <param name="epsilon">Small constant added to the denominator for numerical stability.</param>
+    /// <param name="weightDecay">Decoupled weight decay coefficient (λ).</param>
     public AdamW(
         float learningRate = 0.001f, 
         float beta1 = 0.9f, 

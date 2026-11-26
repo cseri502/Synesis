@@ -2,6 +2,9 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Activations;
 
+/// <summary>
+/// Sigmoid Linear Unit (also known as Swish): <c>f(x) = x · σ(x)</c>.
+/// </summary>
 public sealed class SiLU : IActivationFunction
 {
     public Tensor<float> Forward(Tensor<float> input)

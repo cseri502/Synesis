@@ -3,6 +3,10 @@ using Synesis.Core.Helpers;
 
 namespace Synesis.Core.Losses;
 
+/// <summary>
+/// Mean absolute error (L1 loss): <c>L = mean(|pred - target|)</c>, averaged over all elements.
+/// The gradient at exactly <c>pred == target</c> is taken to be 0.
+/// </summary>
 public sealed class MeanAbsoluteError : ILossFunction
 {
     public float Compute(Tensor<float> predictions, Tensor<float> targets)

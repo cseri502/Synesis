@@ -2,6 +2,19 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Losses;
 
+/// <summary>
+/// Softmax followed by categorical cross-entropy, fused into a single numerically stable loss.
+/// </summary>
+/// <remarks>
+/// <para>
+/// Takes raw <b>logits</b> of shape <c>[batch, classes]</c> (do not apply softmax beforehand) and
+/// one-hot (or probability) targets of the same shape. The loss is averaged over the batch.
+/// </para>
+/// <para>
+/// Fusing the two operations makes the gradient simply <c>(softmax(z) - y) / batch</c>, and subtracting
+/// the per-row maximum logit before exponentiating prevents overflow.
+/// </para>
+/// </remarks>
 public sealed class SoftmaxCrossEntropyLoss : ILossFunction
 {
     private const float Epsilon = 1e-7f;

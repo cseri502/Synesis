@@ -1,5 +1,9 @@
 namespace Synesis.Core.Initializers;
 
+/// <summary>
+/// He (Kaiming) normal initialization: samples from <c>N(0, 2 / fanIn)</c>.
+/// Well suited to ReLU-like activations (ReLU, SiLU, GELU).
+/// </summary>
 public sealed class HeInitializer : IWeightInitializer
 {
     public void Initialize(Span<float> weights, int fanIn, int fanOut, Random random)
@@ -10,6 +14,7 @@ public sealed class HeInitializer : IWeightInitializer
             weights[i] = SampleStandardGaussian(random) * std;
     }
     
+    // Samples N(0, 1) using the Box–Muller transform.
     private static float SampleStandardGaussian(Random random)
     {
         double u1 = 1.0 - random.NextDouble(); // (0,1]

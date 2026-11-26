@@ -2,6 +2,10 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Activations;
 
+/// <summary>
+/// Gaussian Error Linear Unit, using the tanh approximation:
+/// <c>f(x) = 0.5 · x · (1 + tanh(√(2/π) · (x + 0.044715 · x³)))</c>.
+/// </summary>
 public sealed class GELU : IActivationFunction
 {
     public Tensor<float> Forward(Tensor<float> input)

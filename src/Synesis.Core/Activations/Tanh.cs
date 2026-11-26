@@ -2,6 +2,9 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Activations;
 
+/// <summary>
+/// Hyperbolic tangent: <c>f(x) = tanh(x)</c>, with derivative <c>1 - tanh²(x)</c>.
+/// </summary>
 public sealed class Tanh : IActivationFunction
 {
     public Tensor<float> Forward(Tensor<float> input)

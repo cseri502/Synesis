@@ -3,6 +3,9 @@ using Synesis.Core.Helpers;
 
 namespace Synesis.Core.Losses;
 
+/// <summary>
+/// Mean squared error (L2 loss): <c>L = mean((pred - target)²)</c>, averaged over all elements.
+/// </summary>
 public class MeanSquaredError : ILossFunction
 {
     public float Compute(Tensor<float> predictions, Tensor<float> targets)

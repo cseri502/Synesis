@@ -2,8 +2,18 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Helpers;
 
+/// <summary>
+/// Evaluation metrics for model predictions.
+/// </summary>
 public static class Metrics
 {
+    /// <summary>
+    /// Computes multi-class classification accuracy by comparing the arg-max of each prediction row
+    /// with the arg-max of the corresponding (one-hot) target row.
+    /// </summary>
+    /// <param name="predictions">Scores, logits or probabilities of shape <c>[batch, classes]</c>.</param>
+    /// <param name="targets">One-hot encoded targets of shape <c>[batch, classes]</c>.</param>
+    /// <returns>The fraction of correctly classified samples, in <c>[0, 1]</c>.</returns>
     public static float Accuracy(Tensor<float> predictions, Tensor<float> targets)
     {
         int batchSize = (int)predictions.Lengths[0];
@@ -28,6 +38,7 @@ public static class Metrics
         return (float)correct / batchSize;
     }
     
+    // Index (relative to offset) of the largest value in data[offset..offset+count); first wins on ties.
     private static int ArgMax(float[] data, int offset, int count)
     {
         int bestIndex = 0;

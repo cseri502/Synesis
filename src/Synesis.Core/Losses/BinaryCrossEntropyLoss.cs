@@ -2,6 +2,13 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Losses;
 
+/// <summary>
+/// Binary cross-entropy: <c>L = -mean(y · log(p) + (1 - y) · log(1 - p))</c>, averaged over all elements.
+/// </summary>
+/// <remarks>
+/// Expects probabilities in <c>(0, 1)</c>, e.g. the output of a final <see cref="Synesis.Core.Activations.Sigmoid"/>
+/// layer. Predictions are clamped to <c>[1e-7, 1 - 1e-7]</c> to avoid <c>log(0)</c> and division by zero.
+/// </remarks>
 public sealed class BinaryCrossEntropyLoss : ILossFunction
 {
     private const float Epsilon = 1e-7f;

@@ -2,6 +2,13 @@ using System.Runtime.CompilerServices;
 
 namespace Synesis.Core.Optimizers;
 
+/// <summary>
+/// Adam optimizer (Kingma &amp; Ba, 2014): adaptive per-parameter learning rates from bias-corrected
+/// estimates of the first and second moments of the gradients.
+/// </summary>
+/// <remarks>
+/// For weight decay, prefer <see cref="AdamW"/>, which applies it decoupled from the adaptive update.
+/// </remarks>
 public sealed class Adam : IOptimizer
 {
     private readonly float _learningRate;
@@ -9,6 +16,8 @@ public sealed class Adam : IOptimizer
     private readonly float _beta2;
     private readonly float _epsilon;
     
+    // Per-parameter-array optimizer state: running moment estimates and the step count
+    // used for bias correction.
     private sealed class State
     {
         public readonly float[] FirstMoment;
@@ -24,6 +33,10 @@ public sealed class Adam : IOptimizer
     
     private readonly ConditionalWeakTable<float[], State> _states = new();
     
+    /// <param name="learningRate">Step size (α).</param>
+    /// <param name="beta1">Exponential decay rate for the first-moment (mean) estimate.</param>
+    /// <param name="beta2">Exponential decay rate for the second-moment (uncentered variance) estimate.</param>
+    /// <param name="epsilon">Small constant added to the denominator for numerical stability.</param>
     public Adam(float learningRate = 0.001f, float beta1 = 0.9f, float beta2 = 0.999f, float epsilon = 1e-8f)
     {
         _learningRate = learningRate;

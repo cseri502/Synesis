@@ -2,6 +2,10 @@ using System.Numerics.Tensors;
 
 namespace Synesis.Core.Activations;
 
+/// <summary>
+/// Rectified Linear Unit: <c>f(x) = max(0, x)</c>.
+/// The derivative at exactly <c>x = 0</c> is taken to be 0.
+/// </summary>
 public sealed class ReLU : IActivationFunction
 {
     public Tensor<float> Forward(Tensor<float> input)
