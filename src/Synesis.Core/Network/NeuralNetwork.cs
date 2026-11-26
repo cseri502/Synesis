@@ -64,7 +64,7 @@ public sealed class NeuralNetwork
             float epochLossSum = 0f;
             int batchCount = 0;
 
-            for (int start = 0; start < sampleCount; start++)
+            for (int start = 0; start < sampleCount; start += batchSize)
             {
                 int currentBatchSize = Math.Min(batchSize, sampleCount - start);
                 
